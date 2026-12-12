@@ -47,7 +47,7 @@ function AgeModal({ onVerify }) {
   }
 
   const verifyID = () => {
-    if (!idUploaded) { setError("Please upload your ID"); return }
+    if (!idUploaded) { setError("Please choose a sample file"); return }
     if (!idConfirmed) { setError("Please confirm your information"); return }
     setVerifying(true)
     setTimeout(() => onVerify(), 1500)
@@ -103,21 +103,21 @@ function AgeModal({ onVerify }) {
 
         {step === 2 && (
           <>
-            <p style={{ fontFamily: "Cormorant Garamond, Georgia, serif", fontSize: 18, color: "#c9c9c9", marginBottom: 25 }}>Upload a government-issued ID</p>
+            <p style={{ fontFamily: "Cormorant Garamond, Georgia, serif", fontSize: 18, color: "#c9c9c9", marginBottom: 25 }}>Demo only. Never select a real ID.</p>
             <label style={{ display: "flex", flexDirection: "column", alignItems: "center", padding: "30px 20px", background: idUploaded ? "rgba(212,175,55,0.1)" : "rgba(0,0,0,0.3)", border: `2px dashed ${idUploaded ? "#d4af37" : "rgba(212,175,55,0.3)"}`, cursor: "pointer", marginBottom: 25 }}>
               {idUploaded ? (
                 <>
                   <div style={{ width: 50, height: 50, borderRadius: "50%", background: "#d4af37", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 15 }}><span style={{ fontSize: 24, color: "#0a0a0a" }}>✓</span></div>
-                  <span style={{ fontFamily: "Cormorant Garamond, Georgia, serif", fontSize: 16, color: "#d4af37" }}>ID Uploaded</span>
+                  <span style={{ fontFamily: "Cormorant Garamond, Georgia, serif", fontSize: 16, color: "#d4af37" }}>Sample selected</span>
                 </>
               ) : (
                 <>
                   <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#d4af37" strokeWidth="1.5" style={{ marginBottom: 15 }}><rect x="3" y="4" width="18" height="16" rx="2" /><circle cx="9" cy="10" r="2" /><path d="M15 8h2" /><path d="M15 12h2" /><path d="M7 16h10" /></svg>
-                  <span style={{ fontFamily: "Cormorant Garamond, Georgia, serif", fontSize: 16, color: "#fff", marginBottom: 8 }}>Click to upload your ID</span>
-                  <span style={{ fontFamily: "Cormorant Garamond, Georgia, serif", fontSize: 13, color: "#666" }}>Drivers License, State ID, or Passport</span>
+                  <span style={{ fontFamily: "Cormorant Garamond, Georgia, serif", fontSize: 16, color: "#fff", marginBottom: 8 }}>Select a sample file</span>
+                  <span style={{ fontFamily: "Cormorant Garamond, Georgia, serif", fontSize: 13, color: "#666" }}>Dummy image or PDF only</span>
                 </>
               )}
-              <input type="file" accept="image/*,.pdf" onChange={() => setIdUploaded(true)} style={{ display: "none" }} />
+              <input type="file" accept="image/*,.pdf" onChange={(event) => setIdUploaded(Boolean(event.target.files?.length))} style={{ display: "none" }} />
             </label>
             <div style={{ display: "flex", alignItems: "flex-start", gap: 12, marginBottom: 25, textAlign: "left", padding: "0 10px" }}>
               <input type="checkbox" checked={idConfirmed} onChange={e => setIdConfirmed(e.target.checked)} style={{ width: 20, height: 20, accentColor: "#d4af37", cursor: "pointer", marginTop: 2 }} />
